@@ -1,70 +1,30 @@
-# Hi, I'm Exeryze
+# Exeryze
 
-**AI/ML Engineer building grounded, verifiable LLM systems: RAG agents, document AI, and evaluation pipelines.**
+AI/ML engineer building retrieval systems, MCP tool workflows, and deterministic verification layers around LLMs. Focused on typed schemas, reproducible offline evaluation suites, and interactive tooling.
 
-B.S. Computer Science graduate from National University Laguna, former AI/ML Intern at CGI Philippines, and former AI Tech Lead for Microsoft Student Community – NU Laguna. I focus on turning LLM and computer vision workflows into reliable, measurable software with deterministic verification, structured schemas, and production observability.
+- Portfolio: [exeryze.vercel.app](https://exeryze.vercel.app)
+- Live Sandboxes: [RAG + MCP](https://exeryze.vercel.app/sandboxes/rag) · [DocExtract Validator](https://exeryze.vercel.app/sandboxes/docextract)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Exryz-181717?style=flat&logo=github&logoColor=white)](https://github.com/Exryz)
-[![helpdesk-agent](https://img.shields.io/badge/helpdesk--agent-RAG%20%2B%20MCP-0F766E?style=flat&logo=github&logoColor=white)](https://github.com/Exryz/helpdesk-agent)
-[![docextract](https://img.shields.io/badge/docextract-Document%20AI-1D4ED8?style=flat&logo=github&logoColor=white)](https://github.com/Exryz/docextract)
+## Projects
 
----
+### [portfolio](https://github.com/Exryz/portfolio) ([live](https://exeryze.vercel.app))
+Interactive Next.js 15 App Router portfolio with live route-handler sandboxes and architecture deep dives (`TypeScript --strict`, Vitest, E2E smoke tests).
 
-## Featured Projects
+### [helpdesk-agent](https://github.com/Exryz/helpdesk-agent)
+IT support agent combining Okapi BM25 lexical search, embedded Qdrant dense vectors, RRF (`k=60`), and MiniLM cross-encoder reranking with LangGraph routing, `stdio` MCP ticket tools, Playwright portal automation, SSE streaming, and SQLite/InfluxDB telemetry.
+- Retrieval eval (37 labelled queries): `100.0%` Hit@4, `0.982` dense MRR, `0.966` hybrid rerank MRR
+- Verified by 89 offline `pytest` + Chromium Playwright tests
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Exryz/helpdesk-agent">helpdesk-agent</a></h3>
-      <p><em>Production-style IT support agent combining hybrid RAG citations, MCP ticketing tools, and telemetry.</em></p>
-      <ul>
-        <li><strong>Hybrid Retrieval + Reranking:</strong> Combines BM25 and dense Qdrant/fastembed search with Reciprocal Rank Fusion and cross-encoder reranking (<code>hybrid_rerank</code> Hit@4 <strong>100.0%</strong>, MRR <strong>0.966</strong>; dense MRR <strong>0.982</strong> across 37 labelled queries).</li>
-        <li><strong>Agent &amp; MCP Tooling:</strong> LangGraph workflow executing ticket operations over <code>stdio</code> MCP, with Playwright portal scraping/autofill and confirmation before ticket mutations.</li>
-        <li><strong>Integrations &amp; Ops:</strong> SSE token streaming, Chainlit UI, HMAC-verified Slack/Teams webhooks, SLA breach detection, KB hot-reload watcher, and SQLite telemetry with InfluxDB export.</li>
-        <li><strong>Quality:</strong> Backed by <strong>89 passing offline tests</strong> and GitHub Actions CI.</li>
-      </ul>
-      <p><sub><strong>Stack:</strong> Python, LangGraph, LiteLLM, FastAPI, Qdrant, fastembed, MCP, Playwright, SQLite, InfluxDB, Chainlit</sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Exryz/docextract">docextract</a></h3>
-      <p><em>Verified invoice and receipt Document AI pipeline pairing LLM extraction with deterministic financial checks.</em></p>
-      <ul>
-        <li><strong>Ingest &amp; Hybrid Layout:</strong> Magic-byte MIME validation, <code>pypdfium2</code> word bounding boxes, projection deskew, and CPU ONNX OCR fallback for scans.</li>
-        <li><strong>Grounded Extraction &amp; Rules:</strong> LiteLLM Pydantic schema extraction with repair loop, bounding-box grounding, and deterministic <code>Decimal</code> math, tax, date, and ISO 13616 IBAN mod-97 validation.</li>
-        <li><strong>Review Queue &amp; Delivery:</strong> Multi-signal field confidence, SQLModel state machine + audit log, FastAPI + Jinja2/HTMX review UI with clickable SVG bbox overlays, HMAC webhooks, and CSV/JSON export.</li>
-        <li><strong>Verification &amp; Evals:</strong> Dockerized, <code>mypy --strict</code>, <strong>46 passing tests</strong>; <strong>100% fault-injection catch rate</strong> and <strong>99.1% bbox grounding coverage</strong> on the 24-document offline synthetic benchmark.</li>
-      </ul>
-      <p><sub><strong>Stack:</strong> Python, FastAPI, Pydantic, LiteLLM, pypdfium2, RapidOCR, SQLModel, Jinja2, HTMX, Docker, mypy</sub></p>
-    </td>
-  </tr>
-</table>
+### [docextract](https://github.com/Exryz/docextract)
+Invoice and receipt Document AI pipeline pairing `pypdfium2` + CPU ONNX `RapidOCR` layout parsing and `[0, 1]` bbox grounding with a Pydantic repair loop, exact `Decimal` financial rules, ISO-7064 IBAN mod-97 checks, and a FastAPI + Jinja2/HTMX review queue.
+- Offline synthetic pipeline check (24 docs): `100.0%` fault-injection catch rate, `99.1%` bbox grounding coverage
+- Checked with `mypy --strict`, `ruff`, Docker, and 46 `pytest` tests
 
----
+### [Furi-Web](https://github.com/Exryz/Furi-Web)
+Custom *Sousou no Frieren* build for Floorp 12 featuring floating browser chrome, auto-expanding Sidebery vertical tabs, and a matching startpage extension.
 
-## Tech Stack
+## Stack
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,fastapi,docker,githubactions,aws,azure,sqlite,postgres,git,linux&perline=10" alt="Core Tech Icons" />
-</p>
-
-| Category | Technologies |
-|---|---|
-| **Languages & Core** | Python 3.11, Pydantic, SQLModel |
-| **AI & LLM** | LangGraph, LiteLLM, RAG, MCP, Azure OpenAI, Gemini, MediaPipe, CNN-LSTM, MobileNetV2 |
-| **Retrieval & Data** | Qdrant, BM25, Cross-Encoder Reranking, SQLite, PostgreSQL |
-| **Backend & APIs** | FastAPI, REST APIs, SSE Streaming, Webhooks (HMAC), Playwright, Jinja2, HTMX |
-| **Cloud & DevOps** | AWS (Lambda, Monitoring), Microsoft Azure, Docker, GitHub Actions, Linux |
-| **Monitoring** | InfluxDB, Grafana |
-| **Tools & Practices** | Git, Jira, `pytest`, `ruff`, `mypy`, Jupyter, Google Colab, Agile |
-
----
-
-## GitHub Metrics
-
-<p align="center">
-  <img width="420" src="https://github-readme-stats.vercel.app/api?username=Exryz&show_icons=true&theme=tokyonight&hide_border=true&hide_rank=true&card_width=420" alt="Exryz GitHub Stats" />
-  <img width="420" src="https://streak-stats.demolab.com/?user=Exryz&theme=tokyonight&hide_border=true&card_width=420" alt="Exryz GitHub Streak" />
-</p>
-<p align="center">
-  <img width="844" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Exryz&layout=compact&theme=tokyonight&hide_border=true&card_width=844&langs_count=6&hide=html,css,dockerfile,jinja,batchfile" alt="Exryz Most Used Languages" />
-</p>
+- **Languages & Web:** Python, TypeScript, Next.js, FastAPI, Pydantic, Jinja2, HTMX
+- **AI & Retrieval:** LangGraph, LiteLLM, MCP (`stdio`), Qdrant, `rank-bm25`, FastEmbed, Cross-Encoder Reranking, RapidOCR (ONNX), `pypdfium2`, Playwright
+- **Storage, Tooling & CI:** SQLModel, SQLite, InfluxDB, Docker, GitHub Actions, `pytest`, `mypy`, `ruff`, Vitest
